@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1a2e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Hit Me! - A fun, touch-optimized dice roller with customizable lists">
+
+  <title>Hit Me!</title>
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/effects.css">
+</head>
+
+<body>
+  <!-- Background effects container -->
+  <div id="background-effects" class="background-layer"></div>
+
+  <!-- Main app container -->
+  <div id="app">
+    <!-- Home Screen: List Selection -->
+    <section id="home-screen" class="screen active">
+      <header class="app-header floating">
+        <h1 class="app-title">Hit Me!</h1>
+        <div class="header-actions">
+          <button id="theme-toggle" class="icon-btn floating" aria-label="Toggle theme">
+            <span class="icon-sun">☀️</span>
+            <span class="icon-moon">🌙</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="lists-container">
+        <div id="lists-grid" class="lists-grid">
+          <!-- Lists will be rendered here by JS -->
+        </div>
+
+        <button id="add-list-btn" class="fab floating" aria-label="Add new list">
+          <span>+</span>
+        </button>
+      </main>
+
+      <footer class="app-footer">
+        <button id="import-btn" class="text-btn floating">Import</button>
+        <button id="export-btn" class="text-btn floating">Export</button>
+      </footer>
+    </section>
+
+    <!-- Editor Screen: List Editor (Modal) -->
+    <section id="editor-screen" class="screen modal">
+      <div class="modal-backdrop"></div>
+      <div class="modal-content floating">
+        <header class="modal-header">
+          <h2 id="editor-title">New List</h2>
+          <button id="editor-close" class="icon-btn" aria-label="Close">✕</button>
+        </header>
+
+        <form id="editor-form" class="editor-form">
+          <div class="form-group">
+            <label for="list-name">Name</label>
+            <input type="text" id="list-name" required placeholder="My Dice List">
+          </div>
+
+          <div class="form-group">
+            <label>Type</label>
+            <div class="toggle-group">
+              <button type="button" class="toggle-btn active" data-type="text">Text</button>
+              <button type="button" class="toggle-btn" data-type="image">Images</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Items</label>
+            <div id="items-list" class="items-list">
+              <!-- Items will be rendered here -->
+            </div>
+            <button type="button" id="add-item-btn" class="add-item-btn">+ Add Item</button>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" id="delete-list-btn" class="danger-btn">Delete</button>
+            <div class="form-actions-right">
+              <button type="button" id="cancel-btn" class="secondary-btn">Cancel</button>
+              <button type="submit" class="primary-btn">Save</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Roller Screen: Full-screen dice roller -->
+    <section id="roller-screen" class="screen">
+      <div class="roller-container">
+        <div id="roller-result" class="roller-result floating">
+          <span class="result-text">Tap anywhere!</span>
+        </div>
+        <p id="roller-hint" class="roller-hint">Tap to roll</p>
+      </div>
+
+      <!-- Celebration effects container -->
+      <div id="celebration-container" class="celebration-layer"></div>
+    </section>
+  </div>
+
+  <!-- Hidden file input for import -->
+  <input type="file" id="import-file" accept=".json" hidden>
+
+  <!-- Scripts -->
+  <script type="module" src="js/app.js"></script>
+</body>
+
+</html>
